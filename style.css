@@ -1,0 +1,231 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #fdfaf7;
+      color: #2d1e1a;
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    ::selection {
+      background: #f5e1e9;
+      color: #2d1e1a;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 5vw;
+    }
+    
+    /* Header / Hero */
+    header {
+      height: 100vh;
+      min-height: 800px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(to bottom, #fdfaf7 0%, #f8f0eb 100%);
+    }
+    
+    .hero-content {
+      max-width: 900px;
+      z-index: 2;
+    }
+    
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4.5rem, 12vw, 11rem);
+      font-weight: 500;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    
+    h1.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .subtitle {
+      font-size: clamp(1.35rem, 4vw, 2.1rem);
+      font-weight: 300;
+      color: #6b5e5a;
+      max-width: 680px;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) 0.2s;
+    }
+
+    
+    
+    .subtitle.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    
+    
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 42px;
+      background: #2d1e1a;
+      color: #fdfaf7;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border-radius: 999px;
+      transition: all 0.5s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    .btn-primary:hover {
+      background: #4a332e;
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 12px 40px rgba(45,30,26,0.12);
+    }
+    
+    .btn-primary.appear {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.4s;
+    }
+    
+    /* Gallery */
+    .gallery {
+      padding: 12vh 0 18vh;
+      background: #fdfaf7;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5vw;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      aspect-ratio: 3/4;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: all 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    
+    .gallery-item.appear {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.4s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+    
+    /* Services */
+    .services {
+      padding: 14vh 0;
+      background: #f8f0eb;
+      text-align: center;
+    }
+    
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      margin-bottom: 1.5rem;
+      color: #2d1e1a;
+    }
+    
+    .service-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4rem 6rem;
+      margin-top: 6rem;
+    }
+    
+    .service-item {
+      max-width: 320px;
+    }
+    
+    .service-item h3 {
+      font-size: 1.5rem;
+      margin: 1.2rem 0 0.8rem;
+      font-family: 'Playfair Display', serif;
+    }
+    /* SOCIAL MEDIA */
+    .socials-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    
+    .socials-container a {
+      background-color: white;
+      padding: 1em;
+      border-radius: 50%;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+      
+    
+    }
+
+    .socials-container a svg {
+      height: 32px;
+      fill: #2d1e1a;
+      
+
+    }
+
+    /* MAP */
+    .maps {
+      padding: 0%;
+      text-align: center;
+
+    }
+    /* CTA */
+    .cta {
+      padding: 18vh 0 22vh;
+      text-align: center;
+      background: #2d1e1a;
+      color: #fdfaf7;
+    }
+    
+    .cta h2 {
+      color: #fdfaf7;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 6vh 0 4vh;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #8a7a76;
+      border-top: 1px solid #e8ded9;
+    }
+    
+    @media (max-width: 768px) {
+      .service-list { gap: 3.5rem 2rem; }
+      h1 { line-height: 0.9; }
+    }
